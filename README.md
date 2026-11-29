@@ -104,9 +104,12 @@ MindTrace-Agent-main/
 
 ## 六、证据索引
 
-E01 初始页 · E02 正常反馈与引用 · E03 工具调用日志 · E04 边界错误 · E05 知识未命中降级 · E06 教师复核 · E07 导出证据包。详细说明见 `docs/EVIDENCE.md`。
+E01 初始页 · E02 正常反馈与引用 · E03 工具调用日志 · E04 边界错误 · E05 知识未命中降级 · E06 教师复核 · E07 导出证据包 · E08 线上反馈页 · E09 线上教师复核。详细说明见 `docs/EVIDENCE.md`。
 
 ## 七、在线部署（GitHub Pages）
+
+![线上教师复核视图](docs/screenshots/E09-hosted-teacher.jpg)
+
 
 | 项目 | 值 |
 |---|---|
