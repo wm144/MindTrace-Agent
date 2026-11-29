@@ -1,5 +1,18 @@
 # 变更记录
 
+## v0.2.1（2026-11-29）— 公网演示入口
+
+### 新增
+
+- GitHub Pages 部署：`gh-pages` 分支承载 `frontend/dist` 构建产物，公开地址 <https://wm144.github.io/MindTrace-Agent/>。
+- `scripts/deploy-pages.sh`：测试 → 构建 → 推送 `gh-pages` 的一键发布脚本。
+- `vite.config.ts` 改为相对基路径 `base: './'`，本地与子路径部署共用同一产物。
+- `index.html` 增加站点标题、描述、内联 SVG favicon 与主题色。
+
+### 说明
+
+- 运行环境令牌没有 `workflow` scope，无法推送 Actions 工作流，因此采用“本地构建 + `gh-pages` 分支”部署；页面行为与本地 `npm run dev` 一致。
+
 ## v0.2.0（2026-11-29）— 课程设计改造
 
 **目标**：让“回答—诊断—反馈—复核”每一步都有可核对依据，满足模板的三项验收（证据可追溯、诊断有依据、教师可审核）。

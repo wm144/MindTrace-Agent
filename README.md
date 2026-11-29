@@ -105,3 +105,15 @@ MindTrace-Agent-main/
 ## 六、证据索引
 
 E01 初始页 · E02 正常反馈与引用 · E03 工具调用日志 · E04 边界错误 · E05 知识未命中降级 · E06 教师复核 · E07 导出证据包。详细说明见 `docs/EVIDENCE.md`。
+
+## 七、在线部署（GitHub Pages）
+
+| 项目 | 值 |
+|---|---|
+| 公开地址 | https://wm144.github.io/MindTrace-Agent/ |
+| 部署分支 | `gh-pages`（只放 `frontend/dist` 构建产物 + `.nojekyll`） |
+| 源码分支 | `main`（Vue 源码、测试与文档） |
+| 重新发布 | `./scripts/deploy-pages.sh`（先跑 21 条测试，再构建并推送 `gh-pages`） |
+| 站点配置 | Pages → Source = `gh-pages` / `/`，HTTPS 已强制 |
+
+说明：站点为纯静态前端，规则、工具与知识库都在浏览器内执行，不请求后端、不读取任何密钥；因此在任何浏览器与手机端打开都是同一套 DEMO 行为。`vite.config.ts` 使用相对基路径 `base: './'`，同一份构建产物既能在本地 `5173` 打开，也能放在 `/MindTrace-Agent/` 子路径下直接访问。
