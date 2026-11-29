@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "schemaVersion": 2,
+    "exportedAt": "2026-11-29T08:55:46.195Z",
+    "count": 2,
+    "pending": 0,
+    "approved": 1,
+    "needsRevision": 1,
+    "rulesetVersion": "rules-2026.11.1"
+  },
+  "records": [
+    {
+      "id": "ev-b923f097-1b34-4183-aded-d4bd65da72f4",
+      "student": "B",
+      "answer": "我不太确定，可能是数据本身有问题，需要再检查一下。",
+      "feedback": "先把两个数字放在一起看：训练 99%、验证 78%，模型在未见数据上的表现明显下降。请判断这更接近数据问题、模型问题还是指标问题。 本地知识库未检索到匹配条目，本条反馈仅由规则模板生成，不含文献引用，需教师复核后再使用。",
+      "diagnosis": "规则未命中，仅给出引导",
+      "diagnosisBasis": {
+        "rulesetVersion": "rules-2026.11.1",
+        "ruleIds": [],
+        "coverage": {
+          "concept": false,
+          "evidence": false,
+          "action": false
+        },
+        "matched": []
+      },
+      "citations": [],
+      "toolTrace": [
+        {
+          "traceId": "tr-5e29cd33-1f38-4f64-931e-0a103467b722",
+          "step": 1,
+          "tool": "validate_answer",
+          "status": "ok",
+          "durationMs": 0,
+          "inputSummary": "{\"answer\":\"我不太确定，可能是数据本身有问题，需要再检查一下。\"}",
+          "outputSummary": "{\"ok\":true,\"length\":25,\"maxLength\":1200,\"issues\":[]}",
+          "at": "2026-11-29T08:55:42.497Z"
+        },
+        {
+          "traceId": "tr-5e29cd33-1f38-4f64-931e-0a103467b722",
+          "step": 2,
+          "tool": "classify_misconception",
+          "status": "ok",
+          "durationMs": 0,
+          "inputSummary": "{\"answer\":\"我不太确定，可能是数据本身有问题，需要再检查一下。\"}",
+          "outputSummary": "{\"rulesetVersion\":\"rules-2026.11.1\",\"hits\":[],\"coverage\":{\"concept\":false,\"evidence\":false,\"action\":false},\"coverageC...",
+          "at": "2026-11-29T08:55:42.497Z"
+        },
+        {
+          "traceId": "tr-5e29cd33-1f38-4f64-931e-0a103467b722",
+          "step": 3,
+          "tool": "search_knowledge",
+          "status": "empty",
+          "durationMs": 0,
+          "inputSummary": "{\"ruleIds\":[],\"limit\":2}",
+          "outputSummary": "{\"items\":[],\"miss\":true,\"reason\":\"NO_VERIFIED_MATCH\"}",
+          "at": "2026-11-29T08:55:42.497Z"
+        },
+        {
+          "traceId": "tr-5e29cd33-1f38-4f64-931e-0a103467b722",
+          "step": 4,
+          "tool": "compose_feedback",
+          "status": "ok",
+          "durationMs": 0,
+          "inputSummary": "{\"coverage\":{\"concept\":false,\"evidence\":false,\"action\":false},\"ruleIds\":[],\"items\":[]}",
+          "outputSummary": "{\"feedback\":\"先把两个数字放在一起看：训练 99%、验证 78%，模型在未见数据上的表现明显下降。请判断这更接近数据问题、模型问题还是指标问题。 本地知识库未检索到匹配条目，本条反馈仅由规则模板生成，不含文献引用，需教师复...",
+          "at": "2026-11-29T08:55:42.497Z"
+        }
+      ],
+      "nextStep": "把训练与验证的两次结果写在同一张表里，注明数据划分方式。",
+      "knowledgeMiss": true,
+      "source": "current_local_session",
+      "mode": "rule_baseline_v2",
+      "schemaVersion": 2,
+      "createdAt": "2026-11-29T08:55:42.497Z",
+      "review": {
+        "status": "needs_revision",
+        "note": "请补充验证集的划分方式与随机种子",
+        "reviewer": "teacher(local)",
+        "reviewedAt": "2026-11-29T08:55:43.774Z"
+      }
+    },
+    {
+      "id": "ev-d25eba62-b6a6-45b1-9e1d-e74255031d6c",
+      "student": "A",
+      "answer": "这是过拟合：训练集准确率 99%，验证集只有 78%，说明模型记住了训练样本。我会加正则化，并用同一验证集比较干预前后的准确率。",
+      "feedback": "你指出了过拟合并给出可检验的干预方向。下一步请固定同一验证集，把干预前后的验证准确率并列比较。 参考依据：①周志华（2016）《机器学习（第2章 2.1 经验误差与过拟合）》；②scikit-learn developers（2024）《Cross-validation: evaluating estimator performance（官方用户指南）》。以上为学习参考，不构成对学生的评级。",
+      "diagnosis": "过拟合概念 / 训练与验证差距 / 可检验的干预 / 指标解读",
+      "diagnosisBasis": {
+        "rulesetVersion": "rules-2026.11.1",
+        "ruleIds": [
+          "R-OVERFIT",
+          "R-GAP",
+          "R-ACTION",
+          "R-METRIC"
+        ],
+        "coverage": {
+          "concept": true,
+          "evidence": true,
+          "action": true
+        },
+        "matched": [
+          "过拟合",
+          "记住了训练",
+          "训练集",
+          "训练",
+          "验证集",
+          "99"
+        ]
+      },
+      "citations": [
+        {
+          "id": "K-OVERFIT-01",
+          "claim": "过拟合指模型把训练样本自身的特点当成了一般规律，导致训练误差很低而泛化误差偏高。",
+          "citation": {
+            "authors": "周志华",
+            "year": 2016,
+            "title": "机器学习（第2章 2.1 经验误差与过拟合）",
+            "publisher": "清华大学出版社"
+          },
+          "verification": "secondary_source"
+        },
+        {
+          "id": "K-GAP-01",
+          "claim": "训练集与验证集的指标差距需要在独立划分的验证集上评估，交叉验证可降低单次划分带来的偶然性。",
+          "citation": {
+            "authors": "scikit-learn developers",
+            "year": 2024,
+            "title": "Cross-validation: evaluating estimator performance（官方用户指南）",
+            "publisher": "scikit-learn 文档",
+            "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+            "accessed": "2026-11-29"
+          },
+          "verification": "secondary_source"
+        }
+      ],
+      "toolTrace": [
+        {
+          "traceId": "tr-9146b496-f4af-4d78-8cee-a07bab641b3e",
+          "step": 1,
+          "tool": "validate_answer",
+          "status": "ok",
+          "durationMs": 0,
+          "inputSummary": "{\"answer\":\"这是过拟合：训练集准确率 99%，验证集只有 78%，说明模型记住了训练样本。我会加正则化，并用同一验证集比较干预前后的准确率。\"}",
+          "outputSummary": "{\"ok\":true,\"length\":64,\"maxLength\":1200,\"issues\":[]}",
+          "at": "2026-11-29T08:55:35.342Z"
+        },
+        {
+          "traceId": "tr-9146b496-f4af-4d78-8cee-a07bab641b3e",
+          "step": 2,
+          "tool": "classify_misconception",
+          "status": "ok",
+          "durationMs": 2,
+          "inputSummary": "{\"answer\":\"这是过拟合：训练集准确率 99%，验证集只有 78%，说明模型记住了训练样本。我会加正则化，并用同一验证集比较干预前后的准确率。\"}",
+          "outputSummary": "{\"rulesetVersion\":\"rules-2026.11.1\",\"hits\":[{\"ruleId\":\"R-OVERFIT\",\"label\":\"过拟合概念\",\"category\":\"concept\",\"matched\":[\"过拟...",
+          "at": "2026-11-29T08:55:35.345Z"
+        },
+        {
+          "traceId": "tr-9146b496-f4af-4d78-8cee-a07bab641b3e",
+          "step": 3,
+          "tool": "search_knowledge",
+          "status": "ok",
+          "durationMs": 0,
+          "inputSummary": "{\"ruleIds\":[\"R-OVERFIT\",\"R-GAP\",\"R-ACTION\",\"R-METRIC\"],\"limit\":2}",
+          "outputSummary": "{\"items\":[{\"id\":\"K-OVERFIT-01\",\"ruleIds\":[\"R-OVERFIT\"],\"claim\":\"过拟合指模型把训练样本自身的特点当成了一般规律，导致训练误差很低而泛化误差偏高。\",\"elaboratio...",
+          "at": "2026-11-29T08:55:35.345Z"
+        },
+        {
+          "traceId": "tr-9146b496-f4af-4d78-8cee-a07bab641b3e",
+          "step": 4,
+          "tool": "compose_feedback",
+          "status": "ok",
+          "durationMs": 0,
+          "inputSummary": "{\"coverage\":{\"concept\":true,\"evidence\":true,\"action\":true},\"ruleIds\":[\"R-OVERFIT\",\"R-GAP\",\"R-ACTION\",\"R-METRIC\"],\"ite...",
+          "outputSummary": "{\"feedback\":\"你指出了过拟合并给出可检验的干预方向。下一步请固定同一验证集，把干预前后的验证准确率并列比较。 参考依据：①周志华（2016）《机器学习（第2章 2.1 经验误差与过拟合）》；②scikit-learn de...",
+          "at": "2026-11-29T08:55:35.345Z"
+        }
+      ],
+      "nextStep": "整理干预前后对照表，注明随机种子与验证集来源，提交教师复核。",
+      "knowledgeMiss": false,
+      "source": "current_local_session",
+      "mode": "rule_baseline_v2",
+      "schemaVersion": 2,
+      "createdAt": "2026-11-29T08:55:35.346Z",
+      "review": {
+        "status": "approved",
+        "note": "依据完整，同意作为课堂样例",
+        "reviewer": "teacher(local)",
+        "reviewedAt": "2026-11-29T08:55:43.940Z"
+      }
+    }
+  ]
+}
