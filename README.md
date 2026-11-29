@@ -4,7 +4,7 @@
 
 - **学生入口（Local）**：`http://localhost:5173/`
 - **演示入口（Hosted）**：Not deployed（当前没有在线地址，答辩请用本机运行）
-- **上游仓库（只读基线）**：[https://github.com/afountain/MindTrace-Agent](https://github.com/afountain/MindTrace-Agent)
+- **上游仓库（只读基线）**：[https://github.com/afountain/MindTrace-Agent](https://github.com/afountain/MindTrace-Agent)（模板给出的参考地址；2026-11-29 复核返回 404，账号存在但无此公开仓库，故未发起上游 PR）
 - **后端**：无独立后端；规则、工具、知识库均在浏览器本地执行，无网络请求
 - **演示标识**：页面与数据全程标记 `DEMO / SAMPLE`，不含真实学生信息
 
