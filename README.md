@@ -3,7 +3,8 @@
 面向“训练/验证指标差距”诊断的教育智能体演示。学生在本地提交解释，系统用**固定规则**标注错因线索，检索**带出处**的知识条目，生成带下一步动作的反馈；教师可逐条复核，并导出可归档的证据包。
 
 - **学生入口（Local）**：`http://localhost:5173/`
-- **演示入口（Hosted）**：Not deployed（当前没有在线地址，答辩请用本机运行）
+- **演示入口（Hosted）**：[https://wm144.github.io/MindTrace-Agent/](https://wm144.github.io/MindTrace-Agent/)（GitHub Pages，推送 `main` 后自动构建部署）
+- **GitHub 仓库**：[https://github.com/wm144/MindTrace-Agent](https://github.com/wm144/MindTrace-Agent)
 - **上游仓库（只读基线）**：[https://github.com/afountain/MindTrace-Agent](https://github.com/afountain/MindTrace-Agent)
 - **后端**：无独立后端；规则、工具、知识库均在浏览器本地执行，无网络请求
 - **演示标识**：页面与数据全程标记 `DEMO / SAMPLE`，不含真实学生信息
@@ -26,6 +27,8 @@
 npm --prefix frontend install
 npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173
 ```
+
+在线版：`https://wm144.github.io/MindTrace-Agent/`。
 
 浏览器打开 `http://localhost:5173/`。另开一个终端验证：
 
@@ -96,7 +99,8 @@ MindTrace-Agent-main/
 - **知识库只有 6 条**：均为二手来源（教材与官方文档），未逐条做原文页码级核对；`not_verified` 条目不会进入引用。
 - **不做评级**：不输出分数、等级或“掌握/未掌握”结论，重要判断留给教师。
 - **单机存储**：localStorage 上限约 5 MB，仅当前浏览器可见，多设备不同步；清空后不可恢复。
-- **未部署、未推送**：没有在线地址，也未创建 Pull Request；这两项需要学生用个人 GitHub 账号完成。
+- **已部署为静态演示站**：GitHub Pages 只承载前端演示，不含后端、真实学生数据或模型服务；在线地址与本地 `5173` 行为一致。
+- **未创建 Pull Request**：改动直接提交到 `main`；若按课程要求走 PR 流程，可从 `feature/evidence-chain` 分支发起。
 
 ## 六、证据索引
 
