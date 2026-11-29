@@ -10,9 +10,9 @@ E01–E07 由本机实际运行 `http://127.0.0.1:5173/` 后，用 Playwright �
 | E04 | `docs/screenshots/E04-validation-error.png`（2880×2842） | 提交 3 字回答 | 边界输入被拒绝，提示“回答过短…（8 字以上）”，未写入记录 | T03 |
 | E05 | `docs/screenshots/E05-knowledge-miss.png`（986×916） | 提交与规则无关的回答 | 规则未命中、引用为 0、明确提示“不含文献引用，需教师复核” | T02/T03 |
 | E06 | `docs/screenshots/E06-teacher-review.png`（2880×2932） | 教师视图：一条“需修改”、一条“已通过”，含备注与复核时间 | 复核动作、备注、状态持久化可见，待复核计数同步更新 | T04 |
+| E07 | `docs/evidence/evidence-export.json` | 点击“导出证据包 JSON”的真实下载 | 包内 `count=2、approved=1、needsRevision=1、rulesetVersion=rules-2026.11.1`；每条含 ruleIds、citations、toolTrace、review | T04 |
 | E08 | `docs/screenshots/E08-hosted-feedback.jpg`（1800×938） | 公网页面 `https://wm144.github.io/MindTrace-Agent/` 提交正常回答后的反馈区 | 线上构建产物可加载、CSS 生效；规则标签、命中片段、2 条带出处引用与本地运行一致 | 部署检查 |
 | E09 | `docs/screenshots/E09-hosted-teacher.jpg`（1800×938） | 公网页面的教师复核视图（2 条待复核记录、备注框、通过/需修改、导出证据包） | 线上教师端功能完整，复核与导出入口可用 | 部署检查 |
-| E07 | `docs/evidence/evidence-export.json` | 点击“导出证据包 JSON”的真实下载 | 包内 `count=2、approved=1、needsRevision=1、rulesetVersion=rules-2026.11.1`；每条含 ruleIds、citations、toolTrace、review | T04 |
 
 ## 交叉核对方式
 

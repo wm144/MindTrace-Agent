@@ -108,9 +108,6 @@ E01 初始页 · E02 正常反馈与引用 · E03 工具调用日志 · E04 边�
 
 ## 七、在线部署（GitHub Pages）
 
-![线上教师复核视图](docs/screenshots/E09-hosted-teacher.jpg)
-
-
 | 项目 | 值 |
 |---|---|
 | 公开地址 | https://wm144.github.io/MindTrace-Agent/ |
@@ -120,3 +117,7 @@ E01 初始页 · E02 正常反馈与引用 · E03 工具调用日志 · E04 边�
 | 站点配置 | Pages → Source = `gh-pages` / `/`，HTTPS 已强制 |
 
 说明：站点为纯静态前端，规则、工具与知识库都在浏览器内执行，不请求后端、不读取任何密钥；因此在任何浏览器与手机端打开都是同一套 DEMO 行为。`vite.config.ts` 使用相对基路径 `base: './'`，同一份构建产物既能在本地 `5173` 打开，也能放在 `/MindTrace-Agent/` 子路径下直接访问。
+
+线上教师复核视图（2026-11-29，真实浏览器截图）：
+
+![线上教师复核视图](docs/screenshots/E09-hosted-teacher.jpg)
